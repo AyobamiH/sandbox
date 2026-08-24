@@ -1,0 +1,32 @@
+name: Validate PR 314
+
+on:
+  push:
+    branches:
+      - ci/validate-pr-314
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.16.0"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build Monorepo
+        run: pnpm run build
+
+      - name: Run tests
+        run: pnpm test
